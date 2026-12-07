@@ -6,12 +6,19 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    [Header("Références")]
+    [Header("UI References")]
     public Transform player;
     public TextMeshProUGUI scoreText;
     public GameObject gameOverPanel;
     public TextMeshProUGUI finalScoreText;
     public TextMeshProUGUI BestScoreText;
+
+    [Header("Audios")]
+    public AudioSource sfxSource;
+    public AudioClip jumpClip;
+    public AudioClip crashClip;
+    public AudioClip buttonClip;
+
 
     private int maxZ = 0;
     public bool IsGameOver { get; private set; } = false;
@@ -48,11 +55,33 @@ public class GameManager : MonoBehaviour
     {
         if (scoreText != null) scoreText.text = maxZ.ToString();
     }
+
+    // --- Sound effects --- 
+    public void PlayJumpSound()
+    {
+        if (sfxSource != null && jumpClip != null)
+        {
+            sfxSource.PlayOneShot(jumpClip);
+        }
+    }
+    public void PlayButtonSound()
+    {
+        if (sfxSource != null && buttonClip != null)
+        {
+            sfxSource.PlayOneShot(buttonClip);
+        }
+    }
     
+    // -- Game Over --
     public void TriggerGameOver()
     {
         if (IsGameOver) return;
         IsGameOver = true;
+
+        if (sfxSource != null && crashClip != null)
+        {
+            sfxSource.PlayOneShot(crashClip);
+        }
 
         if (maxZ > bestScore)
         {
@@ -63,10 +92,14 @@ public class GameManager : MonoBehaviour
 
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
         if (finalScoreText != null) finalScoreText.text = "Score : " + maxZ;
+        if (BestScoreText != null) BestScoreText.text = "Best sore yet : " + bestScore;
     }
+
+    // Buttons 
 
     public void RestartGame()
     {
+        PlayButtonSound();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
