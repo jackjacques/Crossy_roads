@@ -23,6 +23,8 @@ public class GameManager : MonoBehaviour
     [Header("Audios")]
     public AudioSource musicSource;
     public AudioClip backgroundMusic;
+    [Range(0f, 1f)]
+    public float maxMusicVolume = 0.25f;
     public AudioSource sfxSource;
     public AudioClip jumpClip;
     public AudioClip crashClip;
@@ -48,7 +50,7 @@ public class GameManager : MonoBehaviour
 
         if (musicSource != null)
         {
-            musicSource.volume = savedMusicVol;
+            musicSource.volume = savedMusicVol * maxMusicVolume;
             if (backgroundMusic != null)
             {
                 musicSource.clip = backgroundMusic;
@@ -100,7 +102,11 @@ public class GameManager : MonoBehaviour
 
     public void SetMusicVolume(float volume)
     {
-        if (musicSource != null) musicSource.volume = volume;
+        if (musicSource != null)
+        {
+            float gameOverFactor = IsGameOver ? 0.4f : 1f;
+            musicSource.volume = volume * maxMusicVolume * gameOverFactor;
+        }
         PlayerPrefs.SetFloat("MusicVolume", volume);
         PlayerPrefs.Save();
     }
@@ -134,7 +140,7 @@ public class GameManager : MonoBehaviour
         if (IsGameOver) return;
         IsGameOver = true;
 
-        if (musicSource != null) musicSource.volume *= 0.2f;
+        if (musicSource != null) musicSource.volume *= 0.1f;
 
         if (sfxSource != null && crashClip != null)
         {
