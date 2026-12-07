@@ -134,6 +134,8 @@ public class GameManager : MonoBehaviour
         if (IsGameOver) return;
         IsGameOver = true;
 
+        if (musicSource != null) musicSource.volume *= 0.2f;
+
         if (sfxSource != null && crashClip != null)
         {
             sfxSource.PlayOneShot(crashClip);
