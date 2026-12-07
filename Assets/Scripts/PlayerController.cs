@@ -14,6 +14,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     void Update()
     {
         if (isMoving) return;
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
         Vector3 direction = Vector3.zero;
 
@@ -30,6 +31,15 @@ public class NewMonoBehaviourScript : MonoBehaviour
         if (direction != Vector3.zero)
         {
             TryMove(direction);
+        }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Vehicle"))
+        {
+            // Aplatit légèrement le poulet pour l'effet visuel
+            transform.localScale = new Vector3(1.2f, 0.2f, 1.2f);
+            GameManager.Instance?.TriggerGameOver();
         }
     }
 
