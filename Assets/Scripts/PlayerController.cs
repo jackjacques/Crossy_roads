@@ -62,6 +62,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
             return;
 
         StartCoroutine(JumpRoutine(targetPos));
+        GameManager.Instance?.PlayJumpSound();
     }
 
     IEnumerator JumpRoutine(Vector3 targetPos)
