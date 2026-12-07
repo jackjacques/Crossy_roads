@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.UI;
+using UnityEngine.Rendering;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,7 +16,13 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI BestScoreText;
     public GameObject hudQuitButton;
 
+    [Header("Audio settings UI")]
+    public Slider musicSlider;
+    public Slider sfxSlider;
+
     [Header("Audios")]
+    public AudioSource musicSource;
+    public AudioClip backgroundMusic;
     public AudioSource sfxSource;
     public AudioClip jumpClip;
     public AudioClip crashClip;
@@ -34,6 +42,36 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         bestScore = PlayerPrefs.GetInt("BestScore", 0);
+
+        float savedMusicVol = PlayerPrefs.GetFloat("MusicVolume", 0.4f);
+        float savedSfxVol = PlayerPrefs.GetFloat("SFXVolume", 0.7f);
+
+        if (musicSource != null)
+        {
+            musicSource.volume = savedMusicVol;
+            if (backgroundMusic != null)
+            {
+                musicSource.clip = backgroundMusic;
+                musicSource.loop = true;
+                musicSource.Play();
+            }
+        }
+
+        if (sfxSource != null)
+            sfxSource.volume = savedSfxVol;
+
+        // Initialise la position des sliders et écoute leurs changements
+        if (musicSlider != null)
+        {
+            musicSlider.value = savedMusicVol;
+            musicSlider.onValueChanged.AddListener(SetMusicVolume);
+        }
+
+        if (sfxSlider != null)
+        {
+            sfxSlider.value = savedSfxVol;
+            sfxSlider.onValueChanged.AddListener(SetSFXVolume);
+        }
 
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
         if (hudQuitButton != null) hudQuitButton.SetActive(true);
@@ -56,6 +94,22 @@ public class GameManager : MonoBehaviour
     void UpdateScoreUI()
     {
         if (scoreText != null) scoreText.text = maxZ.ToString();
+    }
+
+    // Sounds control
+
+    public void SetMusicVolume(float volume)
+    {
+        if (musicSource != null) musicSource.volume = volume;
+        PlayerPrefs.SetFloat("MusicVolume", volume);
+        PlayerPrefs.Save();
+    }
+
+    public void SetSFXVolume(float volume)
+    {
+        if (sfxSource != null) sfxSource.volume = volume;
+        PlayerPrefs.SetFloat("SFXVolume", volume);
+        PlayerPrefs.Save();
     }
 
     // --- Sound effects --- 
