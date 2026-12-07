@@ -521,6 +521,7 @@ MonoBehaviour:
   sfxSlider: {fileID: 1262464016}
   musicSource: {fileID: 369679050}
   backgroundMusic: {fileID: 8300000, guid: 3a923e5221c1f47e1a34c7a4709b7580, type: 3}
+  maxMusicVolume: 0.25
   sfxSource: {fileID: 369679048}
   jumpClip: {fileID: 0}
   crashClip: {fileID: 0}
@@ -2287,7 +2288,11 @@ MonoBehaviour:
   player: {fileID: 1041825127}
   grassLanePrefab: {fileID: 8562512729267754044, guid: 9ddaa83308eb74003aa05e6aa3402061, type: 3}
   roadLanePrefab: {fileID: 2127574138194612923, guid: 193671d47a27b42eabe90680cc08175b, type: 3}
-  treePrefab: {fileID: 6004049911376312080, guid: 0d939461594da427689b0da522d61e6f, type: 3}
+  treePrefab:
+  - {fileID: 6185633258550819398, guid: 1c67044a0c4ae426397ed2e7dea77481, type: 3}
+  - {fileID: 233007053395564746, guid: e353cb8e806904d9192d961171910481, type: 3}
+  - {fileID: 6004049911376312080, guid: 0d939461594da427689b0da522d61e6f, type: 3}
+  - {fileID: 3538025722155327009, guid: 77b3ddb1fc7104887b748d772820353b, type: 3}
   lanesAhead: 20
   lanesBehind: 8
   playWidth: 6
