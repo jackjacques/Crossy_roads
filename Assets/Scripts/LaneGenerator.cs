@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public class LaneGenerator : MonoBehaviour
@@ -7,7 +8,7 @@ public class LaneGenerator : MonoBehaviour
     public Transform player;
     public GameObject grassLanePrefab;
     public GameObject roadLanePrefab;
-    public GameObject treePrefab;
+    public GameObject[] treePrefab;
 
     [Header("Paramètres de génération")]
     public int lanesAhead = 20;
@@ -19,6 +20,7 @@ public class LaneGenerator : MonoBehaviour
 
     void Start()
     {
+        if (treePrefab == null || treePrefab.Length == 0) return;
         // Génère le départ (les premières lignes jusqu'à Z = 2 sont de l'herbe sûre)
         while (nextZ < lanesAhead)
         {
@@ -75,15 +77,16 @@ public class LaneGenerator : MonoBehaviour
     {
         for (int x = -10; x <= 10; x++)
         {
+            GameObject prefab = treePrefab[Random.Range(0, treePrefab.Length)];
             // Bordures extérieures toujours bloquées par des arbres (décor + mur naturel)
             if (Mathf.Abs(x) > playWidth)
             {
-                Instantiate(treePrefab, new Vector3(x, 0, laneTransform.position.z), Quaternion.identity, laneTransform);
+                Instantiate(prefab, new Vector3(x, 0, laneTransform.position.z), Quaternion.identity, laneTransform);
             }
             // Dans la zone jouable : arbres aléatoires (sauf sur la case de départ (0,0))
             else if (!isSafeZone && Random.value < 0.2f)
             {
-                Instantiate(treePrefab, new Vector3(x, 0, laneTransform.position.z), Quaternion.identity, laneTransform);
+                Instantiate(prefab, new Vector3(x, 0, laneTransform.position.z), Quaternion.identity, laneTransform);
             }
         }
     }
