@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     public GameObject gameOverPanel;
     public TextMeshProUGUI finalScoreText;
     public TextMeshProUGUI BestScoreText;
+    public GameObject hudQuitButton;
 
     [Header("Audios")]
     public AudioSource sfxSource;
@@ -35,6 +36,7 @@ public class GameManager : MonoBehaviour
         bestScore = PlayerPrefs.GetInt("BestScore", 0);
 
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        if (hudQuitButton != null) hudQuitButton.SetActive(true);
         UpdateScoreUI();
     }
 
@@ -90,6 +92,7 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.Save();
         }
 
+        if (hudQuitButton != null) hudQuitButton.SetActive(false);
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
         if (finalScoreText != null) finalScoreText.text = "Score : " + maxZ;
         if (BestScoreText != null) BestScoreText.text = "Best sore yet : " + bestScore;
@@ -101,5 +104,17 @@ public class GameManager : MonoBehaviour
     {
         PlayButtonSound();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void QuitGame()
+    {
+        PlayButtonSound();
+        Debug.Log("Quit game");
+
+        #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+        #else 
+            Application.Quit();
+        #endif
     }
 }
