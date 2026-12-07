@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
 
     private int maxZ = 0;
     public bool IsGameOver { get; private set; } = false;
+    public int bestScore = 0;
 
     void Awake()
     {
@@ -24,6 +25,8 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        bestScore = PlayerPrefs.GetInt("BestScore", 0);
+
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
         UpdateScoreUI();
     }
@@ -45,11 +48,18 @@ public class GameManager : MonoBehaviour
     {
         if (scoreText != null) scoreText.text = maxZ.ToString();
     }
-
+    
     public void TriggerGameOver()
     {
         if (IsGameOver) return;
         IsGameOver = true;
+
+        if (maxZ > bestScore)
+        {
+            bestScore = maxZ;
+            PlayerPrefs.SetInt("BestScore", bestScore);
+            PlayerPrefs.Save();
+        }
 
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
         if (finalScoreText != null) finalScoreText.text = "Score : " + maxZ;
