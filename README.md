@@ -20,3 +20,5 @@ The music is free of rights.
 
 ## How to play
 Uses "z", "q","s" and "d" to move the little chicken across the road, try to beat your best score!
+
+Click the button "Quit" at anytime to completely quit the game.
